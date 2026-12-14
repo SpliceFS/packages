@@ -35,6 +35,9 @@ cat > "$TMP/ascii.py" <<'PYEOF'
 import os, sys
 names = [a + b for a, b in (("blue", "rival"), ("blue", "xd"), ("hil", "doer"),
                             ("pho", "enix"), ("new-", "york"), ("castle-", "rock"))]
+# The address of the project page holds the publisher's name on purpose, so this exact address is
+# taken out before the names are looked for. Any other use of the name is still found.
+project_page = ("https://blue" + "rival.com/oss/splicefs").encode()
 skip_dirs = {".git", "keys", "dist"}
 files = []
 for root, dirs, fs in os.walk("."):
@@ -52,7 +55,7 @@ for path in sorted(files):
     for i, b in enumerate(data):
         if b > 127:
             print("non-ASCII byte in %s at offset %d" % (path, i)); bad += 1; break
-    low = data.lower()
+    low = data.replace(project_page, b"").lower()
     for n in names:
         if n.encode() in low:
             print("forbidden name in %s" % path); bad += 1
@@ -67,12 +70,12 @@ for f in setup.sh.in dist/site/setup.sh steps/*.sh scripts/*.sh; do
   command -v bash >/dev/null 2>&1 && run "2. bash -n $f" bash -n "$f"
 done
 
-# 3. The page of the package site only sends a person to the install page of the website: a
+# 3. The page of the package site only sends a person to the install part of the project page: a
 # refresh at once, a canonical link, a plain link for a client that does not refresh, no style
-# and no script, and no address but the website's. The built page is the one that is published.
+# and no script, and no address but that one. The built page is the one that is published.
 cat > "$TMP/redirect.py" <<'PYEOF'
 import re, sys
-target = "https://splicefs.org/install/"
+target = "https://bluerival.com/oss/splicefs#install"
 page = open("dist/site/index.html", encoding="ascii").read()
 bad = 0
 if open("site/index.html", encoding="ascii").read() != page:
@@ -89,7 +92,7 @@ if others:
     print("the page holds an address other than %s: %s" % (target, others)); bad += 1
 sys.exit(1 if bad else 0)
 PYEOF
-run "3. the page redirects to the install page of the website" python3 -I "$TMP/redirect.py"
+run "3. the page redirects to the install part of the project page" python3 -I "$TMP/redirect.py"
 
 # 4. The built script: keys byte-identical, no placeholder left, last line, line endings.
 cat > "$TMP/built.py" <<'PYEOF'
