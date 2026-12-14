@@ -19,6 +19,11 @@ for pieces in blue:rival blue:xd hil:doer pho:enix new-:york castle-:rock; do
     private_names="$private_names ${pieces%%:*}${pieces#*:}"
 done
 
+# The page of this project on its publisher's website. Its address holds the publisher's name on
+# purpose, so this exact address is taken out of the text before the names are looked for. Any
+# other use of the name is still found, on the same line too.
+project_page='https://blue''rival\.com/oss/splicefs'
+
 # Bytes are compared as bytes, whatever the locale of the machine.
 LC_ALL=C
 export LC_ALL
@@ -69,18 +74,21 @@ report_programs() {
 }
 
 # -a reads a binary file as text, so a name inside a program is found too. git grep reads
-# the tracked files and has no per-file cost; it exits 1 when nothing matches.
+# the tracked files and has no per-file cost; it exits 1 when nothing matches. Only the files it
+# finds are read again, without the address of the project page.
 report_private_names() {
-    set -- -F -a -i -l --no-color
+    set -- -F -a -i
     for name in $private_names; do
         set -- "$@" -e "$name"
     done
     status=0
-    holders="$(git grep "$@" -- . ':(exclude)LICENSE')" || status=$?
+    holders="$(git grep -l --no-color "$@" -- . ':(exclude)LICENSE')" || status=$?
     [ "$status" -le 1 ] || exit "$status"
     [ -n "$holders" ] || return 0
     printf '%s\n' "$holders" | while read -r file; do
-        echo "tracked file holds a private name: $file"
+        if sed "s|$project_page||g" "$file" | grep -q "$@"; then
+            echo "tracked file holds a private name: $file"
+        fi
     done
 }
 

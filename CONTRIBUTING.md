@@ -71,9 +71,10 @@ A pull request merges with one merge commit. Squash and fast-forward merges are 
 
 ### The page of the package site
 
-- It only sends a person to https://splicefs.org/install/: a refresh at once, a canonical link and
-  a plain link, no style, no script. `make check` enforces it. The install instructions are
-  written on the website, not here.
+- It only sends a person to the install part of the project page,
+  https://bluerival.com/oss/splicefs#install: a refresh at once, a canonical link and a plain link,
+  no style, no script. `make check` enforces it. The install instructions are written there, not
+  here.
 
 ### Tests
 
