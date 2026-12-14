@@ -30,8 +30,8 @@ umask 022
 # check is turned off for the file.
 # shellcheck disable=SC2317,SC2329
 BASE_URL='@BASE_URL@'
-# The install instructions, on the website, for systems the script does not set up.
-INSTALL_URL='https://splicefs.org/install/'
+# The install instructions, on the project page, for systems the script does not set up.
+INSTALL_URL='https://bluerival.com/oss/splicefs#install'
 
 # Where each family keeps the repository definition and the signing key. The setup writes these
 # files and --remove removes them, so each path is written down once. The one that ends in _TMP
