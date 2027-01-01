@@ -7,10 +7,10 @@ The SpliceFS server. A SpliceFS client mounts the folders of a cluster of these
 servers as one folder and reads each file from several servers at once.
 A freshly installed server shares nothing, and it does not run until it is turned on.
 
-WWW: https://splicefs.org
+WWW: https://bluerival.com/oss/splicefs
 EOD
 maintainer: "anthony@splicefs.org"
-www: "https://splicefs.org"
+www: "https://bluerival.com/oss/splicefs"
 abi: "@ABI@"
 prefix: "/usr/local"
 licenselogic: "single"

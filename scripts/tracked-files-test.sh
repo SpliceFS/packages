@@ -14,6 +14,8 @@ failed=0
 # The names are put together here so that this file does not hold the names it checks for.
 place="pho""enix"
 other="CASTLE-""ROCK"
+publisher="blue""rival"
+page="https://$publisher.com/oss/splicefs"
 
 # $1 case name, $2 the exit status wanted, $3 text the output must hold, or empty. The files are
 # made by the caller in "$work/repo", which is a new repository for every case.
@@ -75,6 +77,18 @@ run "a file with spaces in its path is read" 1 "tracked file holds a private nam
 fresh
 printf '\000\001binary then %s\n' "$place" > "$work/repo/data"
 run "a private name behind a zero byte is found" 1 "tracked file holds a private name: data"
+
+fresh
+printf 'see %s#install and %s.\n' "$page" "$page" > "$work/repo/notes"
+run "the address of the project page passes" 0 ""
+
+fresh
+printf 'see %s, built on %s\n' "$page" "$publisher" > "$work/repo/notes"
+run "a private name beside the address is refused" 1 "tracked file holds a private name: notes"
+
+fresh
+printf 'see https://%s.com/about\n' "$publisher" > "$work/repo/notes"
+run "another address of the publisher is refused" 1 "tracked file holds a private name: notes"
 
 fresh
 printf 'Copyright %s\n' "$place" > "$work/repo/LICENSE"

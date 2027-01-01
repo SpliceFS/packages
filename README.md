@@ -9,10 +9,10 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 The package site for SpliceFS: the setup script, the public signing keys, the package
-repositories, and a page that sends a person to the website. It is served at
+repositories, and a page that sends a person to the project page. It is served at
 https://packages.splicefs.org.
 
-The install instructions are at https://splicefs.org/install/.
+The install instructions are at https://bluerival.com/oss/splicefs#install.
 
 ## Signing key
 

@@ -4,7 +4,7 @@ Every merge into `main` is a release with its own version. This file has one hea
 newest first, and says what that version changed for the people who install SpliceFS from packages:
 the setup script and the page at packages.splicefs.org.
 
-The change log of all parts of SpliceFS, side by side: https://splicefs.org/changelog/
+About SpliceFS, with links to the change log of every part: https://bluerival.com/oss/splicefs
 
 ## [0.4.30] - 2026-11-18
 
